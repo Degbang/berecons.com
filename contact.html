@@ -1,14 +1,131 @@
 <!doctype html>
 <html lang="en">
-  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Contact | Berecons LLC</title><meta name="description" content="Start a conversation with Berecons LLC." /><link rel="stylesheet" href="styles.css" /></head>
-  <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
-    <header class="site-header"><div class="container nav-shell"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">B</span><span class="brand-word">Berecons LLC</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button><nav class="site-nav" id="site-nav" aria-label="Main navigation"><a class="nav-link" href="index.html">Home</a><a class="nav-link" href="capabilities/">Capabilities</a><a class="nav-link" href="about.html">About</a><a class="nav-link" href="about/founder/">Founder</a><a class="nav-cta" aria-current="page" href="contact.html">Start a conversation <span aria-hidden="true">↗</span></a></nav></div></header>
-    <main id="main-content">
-      <section class="page-hero"><div class="container" data-reveal><p class="eyebrow eyebrow--light">Contact</p><h1>Bring us the difficult question.</h1><p>Tell us what you are trying to understand, decide, or change. We will help you find the right starting point.</p></div></section>
-      <section class="section content-section"><div class="container form-shell"><div data-reveal><p class="eyebrow">Start a useful conversation</p><h2>Tell us enough to understand the shape of the work.</h2><p class="muted">A short note is enough. If the work needs more detail, we will ask for it.</p><ul class="detail-list"><li>Accra, Ghana</li><li><a href="mailto:info@berecons.com">info@berecons.com</a></li><li>Research, strategy, advisory, projects, and digital solutions</li></ul></div><div class="form-card" data-reveal><form class="inquiry-form" novalidate><div class="form-grid"><div class="field"><label for="organisation">Organisation</label><input id="organisation" name="organisation" autocomplete="organization" /></div><div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required /></div><div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required /></div><div class="field"><label for="phone">Phone or WhatsApp</label><input id="phone" name="phone" autocomplete="tel" /></div><div class="field field--full"><label for="service">What do you need help with?</label><select id="service" name="service"><option value="">Select an area</option><option>Research and data analysis</option><option>Strategy consulting</option><option>Content development</option><option>Systems and design thinking</option><option>Programme and project delivery</option><option>IT and digital solutions</option><option>Policy and legal advisory</option><option>Something else</option></select></div><div class="field field--full"><label for="message">Tell us about the question</label><textarea id="message" name="message" required></textarea></div></div><div class="form-submit"><button class="button button--blue" type="submit">Send inquiry <span aria-hidden="true">↗</span></button><p class="form-feedback" data-form-feedback aria-live="polite"></p></div><p class="form-note">By sending this form, you agree that Berecons may use your details to respond to this inquiry. See our <a href="privacy.html">privacy policy</a>.</p></form></div></div></section>
-    </main>
-    <footer class="site-footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">B</span><span class="brand-word">Berecons LLC</span></a><p class="footer-brand-copy">Research, strategy, and advisory for organisations navigating complexity.</p></div><div><p class="footer-label">Explore</p><nav class="footer-links"><a href="index.html">Home</a><a href="capabilities/">Capabilities</a><a href="about.html">About</a></nav></div><div><p class="footer-label">Start here</p><nav class="footer-links"><a href="get-quote.html">Project brief</a><a href="about/founder/">Founder</a></nav></div><div><p class="footer-label">Based in</p><div class="footer-links"><span>Accra, Ghana</span><a href="mailto:info@berecons.com">info@berecons.com</a></div></div></div><div class="footer-bottom"><p>© <span data-current-year>2026</span> Berecons LLC. All rights reserved.</p><p><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p></div></div></footer>
-    <script src="form-submit.js"></script><script src="script.js"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact | Berecons LLC</title>
+<meta name="description" content="Start a conversation with Berecons LLC. We respond to every inquiry within one business day.">
+<link rel="preload" href="/assets/fonts/perfectly-nineties/web/PerfectlyNineties-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/design/vendor/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/design/system.css">
+</head>
+<body>
+
+<header class="site-header is-solid">
+  <div class="shell nav-row">
+    <a class="brand" href="/" aria-label="Berecons LLC — home">
+      <img src="/assets/logo-blc-cropped.png" alt="Berecons LLC" width="2549" height="865">
+    </a>
+    <button class="menu-btn" type="button">Menu</button>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-link" href="/">Home</a>
+      <a class="nav-link" href="/about.html">About</a>
+      <a class="nav-link" href="/capabilities/">Capabilities</a>
+      <a class="nav-link" href="/teams/">Teams</a>
+      <a class="nav-link is-active" href="/contact.html">Contact</a>
+      <a class="nav-link nav-cta" href="/get-quote.html">Get a Quote</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="section page-hero" style="padding-bottom: var(--space-10);">
+    <div class="shell split">
+      <article data-reveal>
+        <h1>Let's talk.</h1>
+        <p class="lede">
+          Whether you have a defined challenge or an emerging one, the right starting point is a conversation.
+          We listen, ask the questions that matter, and tell you honestly what we can do, and what we cannot.
+          We respond to every inquiry within one business day.
+        </p>
+
+        <div class="contact-details">
+          <div>
+            <p class="field-label">Email</p>
+            <a class="contact-link" href="mailto:info@berecons.com?subject=Berecons%20Website%20Inquiry&body=Hello%20Berecons%2C%0A%0AI%20would%20like%20to%20discuss%3A%0A%0AName%3A%0AOrganisation%3A%0APhone%2FWhatsApp%3A%0A%0ARegards%2C%0A">Email Berecons →</a>
+          </div>
+          <div>
+            <p class="field-label">Phone / WhatsApp</p>
+            <div class="contact-actions">
+              <a class="contact-link" href="tel:+14433006748">Call Berecons →</a>
+              <a class="contact-link" href="https://wa.me/14433006748" target="_blank" rel="noopener noreferrer">WhatsApp →</a>
+            </div>
+          </div>
+          <div>
+            <p class="field-label">Location</p>
+            <p style="color: var(--ink-2); font-size: 0.9375rem;">Accra, Ghana</p>
+          </div>
+        </div>
+
+        <div class="map-frame">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d127066.253351912!2d-0.2591244465406798!3d5.591208962295627!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xfdf9084b2b7a773%3A0xbed14ed8650e2dd3!2sAccra!5e0!3m2!1sen!2sgh!4v1715600000000!5m2!1sen!2sgh" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Accra map"></iframe>
+        </div>
+      </article>
+
+      <article class="form-shell" data-reveal>
+        <form class="inquiry-form" action="#" method="post" novalidate>
+          <label class="field">
+            <span>Your Name *</span>
+            <input type="text" name="name" placeholder="Full Name" required>
+          </label>
+          <label class="field">
+            <span>Organisation (optional)</span>
+            <input type="text" name="organisation" placeholder="Company or Group Name">
+          </label>
+          <label class="field">
+            <span>Email Address *</span>
+            <input type="email" name="email" placeholder="email@institutional.com" required>
+          </label>
+          <label class="field">
+            <span>What brings you here? (short — 1-2 sentences)</span>
+            <input type="text" name="summary" placeholder="e.g. Digital Strategy Audit for 2026">
+          </label>
+          <label class="field">
+            <span>How can Berecons LLC help? (longer text)</span>
+            <textarea name="details" rows="5" placeholder="Describe the depth of support required..."></textarea>
+          </label>
+          <button type="submit" class="btn btn-solid form-submit">Send Message</button>
+          <p class="form-feedback" id="inquiry-form-feedback" aria-live="polite"></p>
+        </form>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer on-dark">
+  <div class="shell">
+    <div class="footer-top">
+      <a class="footer-brand" href="/" aria-label="Berecons home">
+        <img src="/assets/logo-blc-cropped.png" alt="Berecons LLC">
+      </a>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <p class="footer-col-title">Menu</p>
+          <a href="/">Home</a>
+          <a href="/about.html">About</a>
+          <a href="/capabilities/">Capabilities</a>
+          <a href="/teams/">Teams</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Work with us</p>
+          <a href="/contact.html">Contact</a>
+          <a href="/get-quote.html">Get a Quote</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Elsewhere</p>
+          <a href="https://www.linkedin.com/company/berecons" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Berecons LLC</span>
+      <span><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/design/system.js" defer></script>
+<script src="/form-submit.js" defer></script>
+<script src="/contact.js" defer></script>
+</body>
 </html>

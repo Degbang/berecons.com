@@ -1,0 +1,189 @@
+/* Entry preloader: one element becomes the brand, never swapped —
+   1. the canvas (design/constellation.js) always renders the full Berecons
+      lockup at its final size, but starts clipped down to just the icon's
+      own window, so only the icon is visible while its points connect,
+      staging "Independent thinking. Connected disciplines."
+   2. that same clip opens outward — no element swap, no fade to a
+      different image — so "berec" and "ns" grow in around the icon that
+      was there all along. It stands where the hero video will go, while
+      the homepage is revealed behind it, header chrome first, no logo yet.
+   3. that same canvas slides up (measured against the live header) into
+      its resting place as the site brand while the hero video slides into
+      place at the same time, on the same slow transition, so the two read
+      as one continuous move.
+   Self-contained — safe to include on any page. Fails open: any error,
+   missing canvas support, or no-JS reveals the header logo and hero
+   immediately rather than blocking the site. */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: var(--paper, #fff);
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 500ms var(--ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    background-color 950ms var(--ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    visibility 500ms step-end;
+}
+.preloader.is-revealing {
+  background-color: transparent;
+  pointer-events: none;
+}
+.preloader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 400ms var(--ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    visibility 0s 400ms;
+}
+.preloader-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  /* The icon's exact footprint within the full lockup image (measured from
+     the source file), expressed as fractions of the mark's own box, at
+     whatever size --logo-big currently is. The tagline uses the same
+     numbers to sit just under the icon rather than under the (invisible,
+     still-clipped) full box. */
+  --logo-big: clamp(340px, 56vw, 760px);
+  --icon-bottom: calc(var(--logo-big) * 0.16696);
+}
+
+/* -- the mark: one canvas throughout, always at full size -- */
+.preloader-mark {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: var(--logo-big);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  /* Starts clipped to just the icon's window, so only it is visible while
+     assembling; phase 2 opens this same clip to reveal the rest. */
+  clip-path: inset(11.56% 26.25% 0.81% 59.63%);
+  transition:
+    opacity 350ms var(--ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    clip-path 950ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: clip-path, transform, opacity;
+}
+.preloader-canvas {
+  display: block;
+  width: 100%;
+}
+.preloader-tagline {
+  position: fixed;
+  top: calc(50% + var(--icon-bottom) + 22px);
+  left: 50%;
+  transform: translate(-50%, 0);
+  max-width: 220px;
+  margin: 0;
+  font-family: var(--body, Manrope, system-ui, sans-serif);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--turquoise, #00adbb);
+  opacity: 0;
+  transition: opacity 500ms var(--ease, cubic-bezier(0.22, 1, 0.36, 1)) 550ms;
+}
+.preloader.is-mark-visible .preloader-mark {
+  opacity: 1;
+}
+.preloader.is-mark-visible .preloader-tagline {
+  opacity: 1;
+}
+.preloader.is-mark-open .preloader-mark {
+  clip-path: inset(0% 0% 0% 0%);
+}
+.preloader.is-mark-open .preloader-tagline {
+  opacity: 0;
+  transition: opacity 300ms var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+.preloader.is-mark-leaving .preloader-mark {
+  opacity: 0;
+  transition: opacity 450ms var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+/* The header brand mark and the hero (video, headline, edge bar) wait
+   offstage until the intro hands off to them, so the navbar starts empty
+   and the video only switches on once the mark has landed. The video
+   slides up into place rather than simply fading. */
+.site-header .brand img {
+  opacity: 0;
+  transition: opacity 450ms var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+html.brand-arrived .site-header .brand img {
+  opacity: 1;
+}
+.hero-media {
+  /* clip-path, not transform/opacity: .hero-media already carries its own
+     scroll-linked "hero-drift" animation (design/homepage-motion.css) on
+     transform, which would fight a transform-based reveal on every frame.
+     Clipping is a separate property, so the two never collide, and a
+     rising clip reads as the video sliding up into place rather than
+     fading. !important beats that animation's cascade tier regardless of
+     source order. Duration and easing match the mark's flight
+     (design/preloader.js) exactly, so both read as one motion. */
+  clip-path: inset(100% 0 0 0) !important;
+  transition: clip-path 2100ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.hero-content {
+  opacity: 0 !important;
+  transition: none;
+}
+html.hero-media-ready .hero-media {
+  clip-path: inset(0% 0 0 0) !important;
+}
+html.hero-ready .hero-content {
+  opacity: 1 !important;
+}
+html.preloader-intro:not(.hero-ready) .hero-edge {
+  visibility: hidden;
+}
+
+/* Hold the actual keyframes at their first frame, then release them together.
+   No-JS pages never receive preloader-intro and retain their native entrance. */
+html.preloader-intro:not(.hero-ready)
+  :is(
+    .hero-eyebrow,
+    .hero-line > span,
+    .hero-description,
+    .hero-bottom > .button,
+    .hero-edge
+  ) {
+  animation-play-state: paused !important;
+}
+html.intro-skipped
+  :is(
+    .hero-eyebrow,
+    .hero-line > span,
+    .hero-description,
+    .hero-bottom > .button,
+    .hero-edge
+  ) {
+  animation-duration: 350ms;
+  animation-delay: 0ms;
+}
+
+html.preloader-lock,
+html.preloader-lock body {
+  overflow: hidden;
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader-mark,
+  .preloader-tagline,
+  .site-header .brand img,
+  .hero-media,
+  .hero-content,
+  .hero-edge {
+    transition: none !important;
+  }
+}

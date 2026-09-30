@@ -1,14 +1,168 @@
 <!doctype html>
 <html lang="en">
-  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Project Brief | Berecons LLC</title><meta name="description" content="Share a project brief with Berecons LLC." /><link rel="stylesheet" href="styles.css" /></head>
-  <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
-    <header class="site-header"><div class="container nav-shell"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">B</span><span class="brand-word">Berecons LLC</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button><nav class="site-nav" id="site-nav" aria-label="Main navigation"><a class="nav-link" href="index.html">Home</a><a class="nav-link" href="capabilities/">Capabilities</a><a class="nav-link" href="about.html">About</a><a class="nav-link" href="about/founder/">Founder</a><a class="nav-cta" href="contact.html">Start a conversation <span aria-hidden="true">↗</span></a></nav></div></header>
-    <main id="main-content">
-      <section class="page-hero"><div class="container" data-reveal><p class="eyebrow eyebrow--light">Project brief</p><h1>Give the work a useful starting point.</h1><p>Share the context you have. We will come back with the questions that matter and a sensible next step.</p></div></section>
-      <section class="section content-section"><div class="container form-shell"><div data-reveal><p class="eyebrow">A focused brief</p><h2>What are you trying to move?</h2><p class="muted">This is not a sales qualification form. It is a way to put the shape of the challenge on the table.</p><p class="quote-block">The better the question, the more useful the work.</p></div><div class="form-card" data-reveal><form class="brief-form" novalidate><div class="form-grid"><div class="field"><label for="client_name">Organisation or project name</label><input id="client_name" name="client_name" required /></div><div class="field"><label for="contact_name">Your name</label><input id="contact_name" name="contact_name" autocomplete="name" required /></div><div class="field"><label for="contact_email">Email address</label><input id="contact_email" name="contact_email" type="email" autocomplete="email" required /></div><div class="field"><label for="website">Website or reference link</label><input id="website" name="website" type="url" /></div><div class="field field--full"><label for="q_company_overview">What does the organisation or project do?</label><textarea id="q_company_overview" name="q_company_overview" required></textarea></div><div class="field field--full"><label for="q_primary_goal">What is the most important thing you need to understand, decide, or change?</label><textarea id="q_primary_goal" name="q_primary_goal" required></textarea></div><div class="field field--full"><label for="q_ideal_customer">Who is affected by the work, and who needs to use the result?</label><textarea id="q_ideal_customer" name="q_ideal_customer"></textarea></div><div class="field field--full"><label for="q_success_metrics">How will you know the work has helped?</label><textarea id="q_success_metrics" name="q_success_metrics"></textarea></div></div><div class="form-submit"><button class="button button--blue" type="submit">Send project brief <span aria-hidden="true">↗</span></button><p class="form-feedback" data-form-feedback aria-live="polite"></p></div><p class="form-note">Your information is used only to respond to this brief. See our <a href="privacy.html">privacy policy</a>.</p></form></div></div></section>
-    </main>
-    <footer class="site-footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">B</span><span class="brand-word">Berecons LLC</span></a><p class="footer-brand-copy">Research, strategy, and advisory for organisations navigating complexity.</p></div><div><p class="footer-label">Explore</p><nav class="footer-links"><a href="index.html">Home</a><a href="capabilities/">Capabilities</a><a href="about.html">About</a></nav></div><div><p class="footer-label">Start here</p><nav class="footer-links"><a href="contact.html">Contact</a><a href="about/founder/">Founder</a></nav></div><div><p class="footer-label">Based in</p><div class="footer-links"><span>Accra, Ghana</span><a href="mailto:info@berecons.com">info@berecons.com</a></div></div></div><div class="footer-bottom"><p>© <span data-current-year>2026</span> Berecons LLC. All rights reserved.</p><p><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p></div></div></footer>
-    <script src="form-submit.js"></script><script src="script.js"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get a Quote | Berecons LLC</title>
+<meta name="description" content="Tell us about your project through the Berecons questionnaire and we'll follow up with a quote.">
+<link rel="preload" href="/assets/fonts/perfectly-nineties/web/PerfectlyNineties-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/design/vendor/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/design/system.css">
+</head>
+<body>
+
+<header class="site-header is-solid">
+  <div class="shell nav-row">
+    <a class="brand" href="/" aria-label="Berecons LLC — home">
+      <img src="/assets/logo-blc-cropped.png" alt="Berecons LLC" width="2549" height="865">
+    </a>
+    <button class="menu-btn" type="button">Menu</button>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-link" href="/">Home</a>
+      <a class="nav-link" href="/about.html">About</a>
+      <a class="nav-link" href="/capabilities/">Capabilities</a>
+      <a class="nav-link" href="/teams/">Teams</a>
+      <a class="nav-link" href="/contact.html">Contact</a>
+      <a class="nav-link nav-cta is-active" href="/get-quote.html">Get a Quote</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="section page-hero">
+    <div class="shell">
+      <p class="kicker" data-reveal>Berecons LLC</p>
+      <h1 data-reveal>Tell us about the project.</h1>
+      <p class="lede" data-reveal>
+        Five short steps. The more context you give us, the more useful the quote we send back.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="shell" style="max-width: 900px;">
+      <div class="progress-steps quote-v2-progress" aria-hidden="true">
+        <div class="progress-step quote-v2-step is-active"><i>1</i><span>Business Overview</span></div>
+        <div class="progress-step quote-v2-step"><i>2</i><span>Website Goals</span></div>
+        <div class="progress-step quote-v2-step"><i>3</i><span>Audience &amp; Actions</span></div>
+        <div class="progress-step quote-v2-step"><i>4</i><span>Success Metrics</span></div>
+        <div class="progress-step quote-v2-step"><i>5</i><span>Contact Details</span></div>
+      </div>
+
+      <form id="quote-v2-form" class="form-shell" action="#" method="post" novalidate>
+        <div class="meta-grid">
+          <label class="field">
+            <span>Client Name</span>
+            <input type="text" name="client_name" placeholder="Individual or Company Name">
+          </label>
+          <label class="field">
+            <span>Date</span>
+            <input type="date" name="questionnaire_date">
+          </label>
+        </div>
+
+        <div class="step-panel is-active" data-quote-v2-panel>
+          <label class="field">
+            <h3><span>01</span>What is your company/organisation's name? What products or services do you offer?</h3>
+            <textarea name="q_company_overview" rows="5" placeholder="Answer here" required></textarea>
+          </label>
+          <label class="field">
+            <h3><span>02</span>What is your unique value proposition? What makes you different or better than your competitors?</h3>
+            <textarea name="q_value_proposition" rows="5" placeholder="Answer here" required></textarea>
+          </label>
+        </div>
+
+        <div class="step-panel" data-quote-v2-panel hidden>
+          <label class="field">
+            <h3><span>03</span>Who are your top 3 main competitors? Please provide their website URLs if possible.</h3>
+            <textarea name="q_competitors" rows="5" placeholder="Answer here" required></textarea>
+          </label>
+          <label class="field">
+            <h3><span>04</span>What is the single most important goal for this new website?</h3>
+            <textarea name="q_primary_goal" rows="5" placeholder="Examples: generate leads, sell products online, build an email list." required></textarea>
+          </label>
+        </div>
+
+        <div class="step-panel" data-quote-v2-panel hidden>
+          <label class="field">
+            <h3><span>05</span>What are 2–3 secondary goals?</h3>
+            <textarea name="q_secondary_goals" rows="5" placeholder="Answer here" required></textarea>
+          </label>
+          <label class="field">
+            <h3><span>06</span>Who is your ideal customer?</h3>
+            <textarea name="q_ideal_customer" rows="5" placeholder="Describe demographics, interests, and pain points." required></textarea>
+          </label>
+        </div>
+
+        <div class="step-panel" data-quote-v2-panel hidden>
+          <label class="field">
+            <h3><span>07</span>What action do you want visitors to take on the website?</h3>
+            <textarea name="q_target_action" rows="5" placeholder="Examples: Contact Us, Download a Whitepaper, Buy Now." required></textarea>
+          </label>
+          <label class="field">
+            <h3><span>08</span>How will success be measured?</h3>
+            <textarea name="q_success_metrics" rows="5" placeholder="Examples: form submissions, conversion rate, online sales revenue." required></textarea>
+          </label>
+        </div>
+
+        <div class="step-panel" data-quote-v2-panel hidden>
+          <div class="meta-grid">
+            <label class="field">
+              <span>Contact Name</span>
+              <input type="text" name="contact_name" placeholder="Answer here" required>
+            </label>
+            <label class="field">
+              <span>Contact Email</span>
+              <input type="email" name="contact_email" placeholder="Answer here" required>
+            </label>
+          </div>
+        </div>
+
+        <div class="step-actions">
+          <button type="button" class="btn-text" id="quote-v2-prev">Save Draft</button>
+          <button type="button" class="btn btn-ghost" id="quote-v2-next">Continue to Step 2 →</button>
+          <button type="submit" class="btn btn-solid" id="quote-v2-submit" hidden>Send Questionnaire</button>
+        </div>
+        <p class="form-feedback" id="quote-v2-feedback" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer on-dark">
+  <div class="shell">
+    <div class="footer-top">
+      <a class="footer-brand" href="/" aria-label="Berecons home">
+        <img src="/assets/logo-blc-cropped.png" alt="Berecons LLC">
+      </a>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <p class="footer-col-title">Menu</p>
+          <a href="/">Home</a>
+          <a href="/about.html">About</a>
+          <a href="/capabilities/">Capabilities</a>
+          <a href="/teams/">Teams</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Work with us</p>
+          <a href="/contact.html">Contact</a>
+          <a href="/get-quote.html">Get a Quote</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Elsewhere</p>
+          <a href="https://www.linkedin.com/company/berecons" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Berecons LLC</span>
+      <span><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/design/system.js" defer></script>
+<script src="/form-submit.js" defer></script>
+<script src="/quote-v2.js" defer></script>
+</body>
 </html>
